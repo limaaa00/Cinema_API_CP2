@@ -16,7 +16,12 @@ desenvolvida com Spring Boot e MySQL.
 
 ### 1. Suba o banco com Docker
 ```bash
-docker-compose up -d
+docker run -d \
+    --name mysql \
+    -e MYSQL_ROOT_PASSWORD=root \
+    -e MYSQL_DATABASE=hamburgueria_db \
+    -p 3306:3306 \
+    mysql:8.0
 ```
 
 ### 2. Rode a aplicação
